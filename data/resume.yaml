@@ -163,8 +163,7 @@ experience:
         tags: [pm, data-eng, general]
         priority: 1
       - text: >-
-          Built BI dashboards for exploratory data analysis and operational
-          monitoring; designed and maintain MongoDB databases.
+          Built BI dashboards (Power BI, Tableau, and custom web dashboards) for exploratory data analysis and operational monitoring; designed and maintain MongoDB databases.
         tags: [data-eng]
         priority: 2
       - text: >-
@@ -225,8 +224,7 @@ experience:
         tags: [general, pm, data-eng, space]
         priority: 1
       - text: >-
-          Directed the AWS cloud strategy and all IT infrastructure; managed and
-          mentored the software team using agile practices.
+          Directed the AWS cloud strategy and all IT infrastructure; managed and mentored the software team (three full-time developers plus summer students) using agile practices.
         tags: [data-eng, pm]
         priority: 1
       - text: >-
@@ -297,6 +295,11 @@ experience:
           Fort Sumner, NM and a three-month deployment to McMurdo Station, Antarctica, covering payload assembly, integration, and launch.
         tags: [space, general, teaching]
         priority: 1
+      - text: >-
+          Helped prepare pre-flight checklists, assembly checklists, and
+          procedures for the ANITA payload.
+        tags: [space]
+        priority: 2
       - text: >-
           Tested and performed payload commanding over TDRSS satellite
           communications; on-call rotation keeping systems online 24/7.
