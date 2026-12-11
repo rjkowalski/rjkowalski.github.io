@@ -22,6 +22,7 @@ override what that one application needs:
   headline, summary    replace the lane's
   sections             replace LANE_SECTIONS[lane]
   experience: {id: {bullets: [...]} | {hide: true}}   reworded/reordered bullets
+  experience_first: [ids]                             move these roles to the top, in order
   skills: {group: [items]}                            replaces the skills block
   publications: [titles]                              exact titles from resume.yaml, in order
   role, cover_letter: {greeting, paragraphs: [...]}   one-page letter
@@ -157,6 +158,8 @@ def apply_job(r: dict, job: dict, data: dict) -> dict:
         for e in r["experience"]
         if not over.get(e["id"], {}).get("hide")
     ]
+    if first := job.get("experience_first"):
+        r["experience"].sort(key=lambda e: first.index(e["id"]) if e["id"] in first else len(first))
     if "skills" in job:
         r["skills"] = [
             {"group": g, "items": [{"name": s} for s in items]} for g, items in job["skills"].items()
@@ -170,6 +173,7 @@ def validate_job(job: dict, data: dict, path: Path) -> None:
         errors.append(f"lane must be one of {LANES}")
     ids = {e["id"] for e in data["experience"]}
     errors += [f"experience: unknown id {i!r}" for i in job.get("experience", {}) if i not in ids]
+    errors += [f"experience_first: unknown id {i!r}" for i in job.get("experience_first", []) if i not in ids]
     titles = {p["title"] for p in data["publications"]}
     errors += [f"publications: unknown title {t!r}" for t in job.get("publications", []) if t not in titles]
     if errors:
