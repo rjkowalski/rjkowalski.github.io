@@ -312,8 +312,10 @@ experience:
         tags: [space]
         priority: 2
       - text: >-
-          Ran proof-of-concept experiments at SLAC and built a Python package to
-          analyze large accelerator-based high-energy physics datasets.
+          Took part in two SLAC beam tests, T486 (end-to-end calibration of the
+          ANITA flight payload with Askaryan pulses from a 7.5-tonne ice target)
+          and T471 (microwave emission from air-shower plasmas), and built a
+          Python package to analyze the large accelerator datasets.
         tags: [space, ai-training, data-eng]
         priority: 1
 
